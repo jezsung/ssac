@@ -14,6 +14,11 @@
       "overline": "ALERTS",
       "title": "Never miss low tide",
       "subtitle": "A nudge an hour before the water turns"
+    },
+    "together": {
+      "overline": "TOGETHER",
+      "title": "Today and the week, side by side",
+      "subtitle": "Tides now and the forecast ahead"
     }
   },
   "featureGraphic": {

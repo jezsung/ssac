@@ -14,6 +14,11 @@
       "overline": "알림",
       "title": "간조를 놓치지 마세요",
       "subtitle": "물이 바뀌기 한 시간 전에 알려 줘요"
+    },
+    "together": {
+      "overline": "한눈에",
+      "title": "오늘과 이번 주를 나란히",
+      "subtitle": "지금의 물때와 앞으로의 예보"
     }
   },
   "featureGraphic": {

@@ -21,6 +21,11 @@ declare module 'ssac' {
           "title": string
           "subtitle": string
         }
+        "together": {
+          "overline": string
+          "title": string
+          "subtitle": string
+        }
       }
       "featureGraphic": {
         "tagline": string

@@ -1,5 +1,5 @@
-import { DeviceFrame, iPadPro13M5, tiltedRight } from 'ssac/devices'
-import type { ArtworkProps } from 'ssac'
+import { DeviceFrame, iPadPro13M5, tiltedRight } from 'screenshots-as-code/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'

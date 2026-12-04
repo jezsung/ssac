@@ -1,5 +1,5 @@
-import { DeviceFrame, pixel10Pro } from 'ssac/devices'
-import type { ArtworkProps } from 'ssac'
+import { DeviceFrame, pixel10Pro } from 'screenshots-as-code/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'

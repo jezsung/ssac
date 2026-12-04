@@ -6,7 +6,7 @@ export default defineConfig([
     format: 'esm',
     platform: 'browser',
     dts: true,
-    deps: { neverBundle: ['virtual:ssac/project'] },
+    deps: { neverBundle: ['virtual:sac/project'] },
   },
   {
     entry: { node: 'src/node.ts', cli: 'src/cli.ts' },

@@ -1,7 +1,7 @@
 {
-  "name": "ssac",
+  "name": "screenshots-as-code",
   "version": "0.1.0",
-  "description": "Store Screenshots as Code: App Store and Google Play artwork as React components, exported at exact store sizes.",
+  "description": "SaC (Screenshots as Code): App Store and Google Play artwork as React components, exported at exact store sizes.",
   "keywords": [
     "app-store",
     "google-play",
@@ -14,14 +14,14 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jezsung/ssac.git",
-    "directory": "packages/ssac"
+    "directory": "packages/screenshots-as-code"
   },
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "bin": {
-    "ssac": "./dist/cli.mjs"
+    "sac": "./dist/cli.mjs"
   },
   "exports": {
     ".": {
@@ -43,7 +43,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsdown && node scripts/copy-template.js && pnpm --filter ssac-studio build",
+    "build": "tsdown && node scripts/copy-template.js && pnpm --filter sac-studio build",
     "dev": "tsdown --watch",
     "typecheck": "tsc -p tsconfig.json",
     "prepack": "cp ../../README.md ../../LICENSE ."
@@ -62,10 +62,10 @@
   "devDependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ssac-core": "workspace:*",
-    "ssac-devices": "workspace:*",
-    "ssac-node": "workspace:*",
-    "ssac-studio": "workspace:*"
+    "sac-core": "workspace:*",
+    "sac-devices": "workspace:*",
+    "sac-node": "workspace:*",
+    "sac-studio": "workspace:*"
   },
   "license": "MIT"
 }

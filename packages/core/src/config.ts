@@ -33,7 +33,7 @@ export interface Config {
   aliases?: Record<string, SlotId[]>
   /** Names the store's folder for a locale, when the built-in table gets it wrong. */
   storeLocales?: StoreLocales
-  /** Extra Vite config, such as plugins. Typed as Vite's `UserConfig` by `ssac`'s `defineConfig`. */
+  /** Extra Vite config, such as plugins. Typed as Vite's `UserConfig` by `screenshots-as-code`'s `defineConfig`. */
   vite?: object
 }
 

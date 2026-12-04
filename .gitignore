@@ -5,5 +5,5 @@ out/
 *.tsbuildinfo
 .DS_Store
 # Copied from the root by prepack.
-packages/ssac/README.md
-packages/ssac/LICENSE
+packages/screenshots-as-code/README.md
+packages/screenshots-as-code/LICENSE

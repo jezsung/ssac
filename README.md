@@ -1,6 +1,6 @@
-# ssac
+# SaC
 
-Store screenshots as code.
+Screenshots as Code. The package is `screenshots-as-code`, and its command is `sac`.
 
 Design App Store and Google Play artwork as React components: screenshots, product page headers, In-App Event images
 and feature graphics. Each image is a file. The studio previews them all with hot reload, and one command exports
@@ -9,7 +9,7 @@ PNGs at the exact store sizes.
 ## Get started
 
 ```sh
-npx ssac init my-app   # copy the template project into a new folder
+npx screenshots-as-code init my-app   # copy the template project into a new folder
 cd my-app
 npm install
 npx playwright install chromium   # once, for exports
@@ -18,12 +18,12 @@ npm run studio   # preview, at http://localhost:5180
 npm run export   # write out/en-US/AppStore-iPhone69/01-welcome.png
 ```
 
-To add ssac to an existing project instead, run `npm install -D ssac react react-dom`, and add `ssac.config.ts` and
+To add SaC to an existing project instead, run `npm install -D screenshots-as-code react react-dom`, and add `sac.config.ts` and
 an `artworks/` folder as below.
 
 ```ts
-// ssac.config.ts
-import { defineConfig } from 'ssac'
+// sac.config.ts
+import { defineConfig } from 'screenshots-as-code'
 
 export default defineConfig({
   locales: ['en-US'],
@@ -34,8 +34,8 @@ A screenshot is a component:
 
 ```tsx
 // artworks/AppStore-iPhone69/01-welcome.tsx
-import type { ArtworkProps } from 'ssac'
-import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
+import { DeviceFrame, iPhone18ProMax } from 'screenshots-as-code/devices'
 
 export default function Welcome({ capture }: ArtworkProps) {
   return (
@@ -56,8 +56,8 @@ export default function Welcome({ capture }: ArtworkProps) {
 ## Project layout
 
 ```
-ssac.config.ts
-ssac-env.d.ts                      generated: types `locale` and `messages`. Commit it.
+sac.config.ts
+sac-env.d.ts                      generated: types `locale` and `messages`. Commit it.
 artworks/                          only slots and aliases
   _panorama.tsx                    optional backdrop across each screenshot row
   AppStore-iPhone69/               a screenshot slot: one screenshot per file
@@ -84,14 +84,14 @@ components/                        everything else is yours
 
 ## Commands
 
-| Command              | What it does                                                 |
-| -------------------- | ------------------------------------------------------------ |
-| `ssac studio [root]` | Opens the studio. `ssac` alone does the same.                |
-| `ssac export [root]` | Renders every image in headless Chromium and writes its PNG. |
-| `ssac list [root]`   | Prints every image and where it would be exported.           |
-| `ssac init <folder>` | Creates a project in a new folder, from the template.        |
+| Command             | What it does                                                 |
+| ------------------- | ------------------------------------------------------------ |
+| `sac studio [root]` | Opens the studio. `sac` alone does the same.                 |
+| `sac export [root]` | Renders every image in headless Chromium and writes its PNG. |
+| `sac list [root]`   | Prints every image and where it would be exported.           |
+| `sac init <folder>` | Creates a project in a new folder, from the template.        |
 
-`root` is the folder with `ssac.config.ts`: the current folder by default.
+`root` is the folder with `sac.config.ts`: the current folder by default.
 
 | Option                                      | Commands         | Effect                                             |
 | ------------------------------------------- | ---------------- | -------------------------------------------------- |
@@ -128,7 +128,7 @@ reloads the studio on each edit instead of hot reloading.
 
 Components further down read the same props with `useArtwork()`.
 
-`locale` and `messages` are typed by `ssac-env.d.ts`, which every command regenerates beside the config. Include it
+`locale` and `messages` are typed by `sac-env.d.ts`, which every command regenerates beside the config. Include it
 in your `tsconfig.json`.
 
 ### Layout
@@ -169,7 +169,7 @@ artworks/GooglePlay-FeatureGraphic.tsx    capture()           captures/ko/Google
 - Captures are `.png`, `.jpg`, `.jpeg`, `.webp` or `.avif`.
 - There is no fallback: every locale needs its own captures, and a missing one fails the export.
 - Capture names have no number, so reordering screenshots doesn't touch them.
-- ssac warns about a capture in an unknown locale or folder, and one that some locales have and others lack.
+- SaC warns about a capture in an unknown locale or folder, and one that some locales have and others lack.
 
 ### Messages
 
@@ -190,12 +190,12 @@ export default function Today({ messages }: ArtworkProps) {
 }
 ```
 
-The keys are yours: ssac doesn't read any of them.
+The keys are yours: SaC doesn't read any of them.
 
 - `messages` holds the image's locale's file, typed from the first locale's, so keys autocomplete and a typo is a
   type error.
 - There is no fallback: reading a message the locale doesn't have fails the export for that image.
-- ssac warns about a locale with no file, a message the first locale has and another lacks, and one that only
+- SaC warns about a locale with no file, a message the first locale has and another lacks, and one that only
   another locale has.
 - Values are plain strings: there are no plurals or placeholders.
 - The folder is optional. Without it, `messages` is empty, and any i18n library works in its place.
@@ -303,7 +303,7 @@ ends with `.png`.
 
 ### fastlane
 
-`ssac export --fastlane` ignores `output` and `path`, and writes the layout that fastlane's `deliver` and `supply`
+`sac export --fastlane` ignores `output` and `path`, and writes the layout that fastlane's `deliver` and `supply`
 upload from, below the config's `fastlane` folder:
 
 ```ts
@@ -317,7 +317,7 @@ fastlane: { appStore: '../ios/fastlane', googlePlay: '../android/fastlane' }
 ../android/fastlane/metadata/android/ko-KR/images/featureGraphic.png
 ```
 
-`deliver` doesn't upload `creative_assets/` yet. `ssac list --fastlane` shows the paths without exporting.
+`deliver` doesn't upload `creative_assets/` yet. `sac list --fastlane` shows the paths without exporting.
 
 ## Config
 
@@ -335,10 +335,10 @@ fastlane: { appStore: '../ios/fastlane', googlePlay: '../android/fastlane' }
 
 ## Device frames
 
-`ssac/devices` draws a device around a capture, flat or tilted in 3D. Frames are drawn in code, with no image assets.
+`screenshots-as-code/devices` draws a device around a capture, flat or tilted in 3D. Frames are drawn in code, with no image assets.
 
 ```tsx
-import { DeviceFrame, iPhone18Pro, silver, tiltedRight } from 'ssac/devices'
+import { DeviceFrame, iPhone18Pro, silver, tiltedRight } from 'screenshots-as-code/devices'
 
 ;<DeviceFrame
   device={iPhone18Pro}
@@ -381,7 +381,7 @@ the screen's `matrix3d` transform.
 ## From Node
 
 ```ts
-import { exportArtworks, initProject, loadProject, startServer } from 'ssac/node'
+import { exportArtworks, initProject, loadProject, startServer } from 'screenshots-as-code/node'
 
 const { written, errors, warnings } = await exportArtworks('.', { locale: ['ko'], fastlane: true })
 ```
@@ -391,33 +391,33 @@ const { written, errors, warnings } = await exportArtworks('.', { locale: ['ko']
 
 ## Contributing
 
-| Package                            | What it is                                                                                                                                                 |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ssac`](packages/ssac)            | The published package. Its entry points re-export the private packages below, bundled.                                                                     |
-| [`ssac-core`](packages/core)       | Private. Slots, config, manifest, export paths and captures. No DOM, no Node, no React.                                                                    |
-| [`ssac-studio`](packages/studio)   | Private. The studio and `useArtwork`, in the browser: React, TanStack Router, Tailwind (prefixed `ss:`) and shadcn/ui, built with Vite into `ssac/studio`. |
-| [`ssac-node`](packages/node)       | Private. The CLI, dev server, exporter and project loader, in Node. Published as `ssac/node` and the `ssac` command.                                       |
-| [`ssac-devices`](packages/devices) | Private. The device frames, published as `ssac/devices`.                                                                                                   |
+| Package                                               | What it is                                                                                                                                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`screenshots-as-code`](packages/screenshots-as-code) | The published package. Its entry points re-export the private packages below, bundled.                                                                                    |
+| [`sac-core`](packages/core)                           | Private. Slots, config, manifest, export paths and captures. No DOM, no Node, no React.                                                                                   |
+| [`sac-studio`](packages/studio)                       | Private. The studio and `useArtwork`, in the browser: React, TanStack Router, Tailwind (prefixed `ss:`) and shadcn/ui, built with Vite into `screenshots-as-code/studio`. |
+| [`sac-node`](packages/node)                           | Private. The CLI, dev server, exporter and project loader, in Node. Published as `screenshots-as-code/node` and the `sac` command.                                        |
+| [`sac-devices`](packages/devices)                     | Private. The device frames, published as `screenshots-as-code/devices`.                                                                                                   |
 
 Each private package has its own tsconfig, so `core` can't use browser or Node APIs, `studio` can't use Node's, and
 `node` can't use the browser's.
 
 ```sh
 pnpm install
-pnpm build                                             # build ssac
+pnpm build                                             # build screenshots-as-code
 pnpm exec playwright install chromium-headless-shell   # once, for exports
 
 pnpm --filter example-basic studio                     # the studio, on the example
 pnpm --filter example-basic export                     # PNGs into examples/basic/out
 pnpm --filter example-devices-playground dev           # try the device frames
-pnpm --filter ssac-template studio                     # the project that `ssac init` copies, in template/
+pnpm --filter sac-template studio                     # the project that `sac init` copies, in template/
 
-pnpm dev          # rebuild ssac on change
+pnpm dev          # rebuild screenshots-as-code on change
 pnpm test
 pnpm typecheck
 ```
 
-The examples import `ssac`'s built `dist/`, so run `pnpm build` or `pnpm dev` after changing a package.
+The examples import `screenshots-as-code`'s built `dist/`, so run `pnpm build` or `pnpm dev` after changing a package.
 
 ## License
 

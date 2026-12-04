@@ -1,11 +1,11 @@
 import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
-import { ARTWORKS_DIR, PROJECT_MODULE } from 'ssac-core'
+import { ARTWORKS_DIR, PROJECT_MODULE } from 'sac-core'
 import { CAPTURES_DIR, MESSAGES_DIR, type LoadOptions, type Project, loadProject, writeEnvTypes } from './project'
 
 const PROJECT_ID = PROJECT_MODULE
-const ENTRY_ID = 'virtual:ssac/entry'
+const ENTRY_ID = 'virtual:sac/entry'
 const resolved = (id: string) => `\0${id}`
 
 const HTML = `<!doctype html>
@@ -13,10 +13,10 @@ const HTML = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ssac</title>
+    <title>SaC</title>
   </head>
   <body>
-    <div id="ssac"></div>
+    <div id="screenshots-as-code"></div>
     <script type="module" src="/@id/${ENTRY_ID}"></script>
   </body>
 </html>
@@ -54,8 +54,8 @@ export interface PluginState {
   error?: string
 }
 
-export function ssacPlugin(state: PluginState): Plugin {
-  const structural = /(^|\/)ssac\.config\.[cm]?[jt]s$|\.[jt]sx$/
+export function sacPlugin(state: PluginState): Plugin {
+  const structural = /(^|\/)sac\.config\.[cm]?[jt]s$|\.[jt]sx$/
 
   async function reload(server: ViteDevServer) {
     try {
@@ -64,7 +64,7 @@ export function ssacPlugin(state: PluginState): Plugin {
       writeEnvTypes(state.project)
     } catch (error) {
       state.error = error instanceof Error ? error.message : String(error)
-      server.config.logger.error(`[ssac] ${state.error}`)
+      server.config.logger.error(`[SaC] ${state.error}`)
     }
     const module = server.moduleGraph.getModuleById(resolved(PROJECT_ID))
     if (module) {
@@ -74,7 +74,7 @@ export function ssacPlugin(state: PluginState): Plugin {
   }
 
   return {
-    name: 'ssac',
+    name: 'screenshots-as-code',
     resolveId(id) {
       if (id === PROJECT_ID || id === ENTRY_ID) {
         return resolved(id)
@@ -83,8 +83,8 @@ export function ssacPlugin(state: PluginState): Plugin {
     load(id) {
       if (id === resolved(ENTRY_ID)) {
         return [
-          `import 'ssac/studio'`,
-          `import.meta.hot?.on('vite:afterUpdate', () => globalThis.__ssacUpdates?.dispatchEvent(new Event('update')))`,
+          `import 'screenshots-as-code/studio'`,
+          `import.meta.hot?.on('vite:afterUpdate', () => globalThis.__sacUpdates?.dispatchEvent(new Event('update')))`,
         ].join('\n')
       }
       if (id === resolved(PROJECT_ID)) {

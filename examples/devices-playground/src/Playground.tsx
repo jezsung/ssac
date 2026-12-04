@@ -22,7 +22,7 @@ import {
   silver,
   tiltedLeft,
   tiltedRight,
-} from 'ssac/devices'
+} from 'screenshots-as-code/devices'
 
 const devices = {
   iPhone18Pro,

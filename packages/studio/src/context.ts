@@ -1,8 +1,8 @@
 import { type Context, createContext, useContext } from 'react'
 
-import type { ArtworkFormat, Messages as AnyMessages } from 'ssac-core'
+import type { ArtworkFormat, Messages as AnyMessages } from 'sac-core'
 
-/** Augmented by the generated `ssac-env.d.ts` with the config's locales and the first locale's messages. */
+/** Augmented by the generated `sac-env.d.ts` with the config's locales and the first locale's messages. */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface Register {}
 
@@ -42,7 +42,7 @@ export interface ArtworkProps {
   capture: (name?: string) => string
 }
 
-const key = Symbol.for('ssac/artwork')
+const key = Symbol.for('sac/artwork')
 
 const store = globalThis as { [key]?: Context<ArtworkProps | null> }
 

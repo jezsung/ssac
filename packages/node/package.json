@@ -1,8 +1,8 @@
 {
-  "name": "ssac-node",
+  "name": "sac-node",
   "version": "0.0.0",
   "private": true,
-  "description": "The Node side of ssac: CLI, dev server, exporter and project loader. Bundled into ssac.",
+  "description": "The Node side of SaC: CLI, dev server, exporter and project loader. Bundled into screenshots-as-code.",
   "type": "module",
   "sideEffects": [
     "./src/cli.ts"
@@ -19,7 +19,7 @@
     "cac": "^7.1.1",
     "playwright": "^1.65.2",
     "sharp": "^0.35.6",
-    "ssac-core": "workspace:*",
+    "sac-core": "workspace:*",
     "vite": "^8.4.1"
   }
 }

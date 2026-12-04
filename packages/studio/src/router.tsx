@@ -1,5 +1,5 @@
 import { Outlet, createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import { manifest } from 'virtual:ssac/project'
+import { manifest } from 'virtual:sac/project'
 
 import { Render } from './Render'
 import { Studio } from './Studio'

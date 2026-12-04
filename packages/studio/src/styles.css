@@ -1,8 +1,8 @@
 /*
  * The studio shares the page with the artwork it renders, and the export screenshots that page. So:
  * - Tailwind's utilities are prefixed (`ss:`), and its base reset is left out.
- * - The studio's own reset and theme apply only inside `[data-ssac-ui]`, and stop at `[data-ssac-artwork]`.
- * - Theme variables are namespaced (`--ssac-*`), so they can't clash with the artwork's.
+ * - The studio's own reset and theme apply only inside `[data-sac-ui]`, and stop at `[data-sac-artwork]`.
+ * - Theme variables are namespaced (`--sac-*`), so they can't clash with the artwork's.
  */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme) prefix(ss);
@@ -10,65 +10,65 @@
 @import 'tw-animate-css';
 @source './';
 
-@custom-variant dark (&:where([data-ssac-ui], [data-ssac-ui] *));
+@custom-variant dark (&:where([data-sac-ui], [data-sac-ui] *));
 
 :root {
-  --ssac-background: oklch(0.205 0 0);
-  --ssac-foreground: oklch(0.985 0 0);
-  --ssac-card: oklch(0.235 0 0);
-  --ssac-card-foreground: oklch(0.985 0 0);
-  --ssac-popover: oklch(0.235 0 0);
-  --ssac-popover-foreground: oklch(0.985 0 0);
-  --ssac-primary: oklch(0.623 0.188 259.8);
-  --ssac-primary-foreground: oklch(0.985 0 0);
-  --ssac-secondary: oklch(0.269 0 0);
-  --ssac-secondary-foreground: oklch(0.985 0 0);
-  --ssac-muted: oklch(0.269 0 0);
-  --ssac-muted-foreground: oklch(0.708 0 0);
-  --ssac-accent: oklch(0.3 0 0);
-  --ssac-accent-foreground: oklch(0.985 0 0);
-  --ssac-destructive: oklch(0.704 0.191 22.216);
-  --ssac-warning: oklch(0.852 0.124 86.2);
-  --ssac-border: oklch(1 0 0 / 10%);
-  --ssac-input: oklch(1 0 0 / 15%);
-  --ssac-ring: oklch(0.556 0 0);
-  --ssac-seam: oklch(0.654 0.226 10.4);
-  --ssac-safe: oklch(0.77 0.17 152.8);
-  --ssac-stage: oklch(0.255 0 0);
-  --ssac-radius: 0.625rem;
+  --sac-background: oklch(0.205 0 0);
+  --sac-foreground: oklch(0.985 0 0);
+  --sac-card: oklch(0.235 0 0);
+  --sac-card-foreground: oklch(0.985 0 0);
+  --sac-popover: oklch(0.235 0 0);
+  --sac-popover-foreground: oklch(0.985 0 0);
+  --sac-primary: oklch(0.623 0.188 259.8);
+  --sac-primary-foreground: oklch(0.985 0 0);
+  --sac-secondary: oklch(0.269 0 0);
+  --sac-secondary-foreground: oklch(0.985 0 0);
+  --sac-muted: oklch(0.269 0 0);
+  --sac-muted-foreground: oklch(0.708 0 0);
+  --sac-accent: oklch(0.3 0 0);
+  --sac-accent-foreground: oklch(0.985 0 0);
+  --sac-destructive: oklch(0.704 0.191 22.216);
+  --sac-warning: oklch(0.852 0.124 86.2);
+  --sac-border: oklch(1 0 0 / 10%);
+  --sac-input: oklch(1 0 0 / 15%);
+  --sac-ring: oklch(0.556 0 0);
+  --sac-seam: oklch(0.654 0.226 10.4);
+  --sac-safe: oklch(0.77 0.17 152.8);
+  --sac-stage: oklch(0.255 0 0);
+  --sac-radius: 0.625rem;
 }
 
 @theme inline {
-  --color-background: var(--ssac-background);
-  --color-foreground: var(--ssac-foreground);
-  --color-card: var(--ssac-card);
-  --color-card-foreground: var(--ssac-card-foreground);
-  --color-popover: var(--ssac-popover);
-  --color-popover-foreground: var(--ssac-popover-foreground);
-  --color-primary: var(--ssac-primary);
-  --color-primary-foreground: var(--ssac-primary-foreground);
-  --color-secondary: var(--ssac-secondary);
-  --color-secondary-foreground: var(--ssac-secondary-foreground);
-  --color-muted: var(--ssac-muted);
-  --color-muted-foreground: var(--ssac-muted-foreground);
-  --color-accent: var(--ssac-accent);
-  --color-accent-foreground: var(--ssac-accent-foreground);
-  --color-destructive: var(--ssac-destructive);
-  --color-warning: var(--ssac-warning);
-  --color-border: var(--ssac-border);
-  --color-input: var(--ssac-input);
-  --color-ring: var(--ssac-ring);
-  --color-seam: var(--ssac-seam);
-  --color-safe: var(--ssac-safe);
-  --color-stage: var(--ssac-stage);
-  --radius-sm: calc(var(--ssac-radius) - 4px);
-  --radius-md: calc(var(--ssac-radius) - 2px);
-  --radius-lg: var(--ssac-radius);
-  --radius-xl: calc(var(--ssac-radius) + 4px);
+  --color-background: var(--sac-background);
+  --color-foreground: var(--sac-foreground);
+  --color-card: var(--sac-card);
+  --color-card-foreground: var(--sac-card-foreground);
+  --color-popover: var(--sac-popover);
+  --color-popover-foreground: var(--sac-popover-foreground);
+  --color-primary: var(--sac-primary);
+  --color-primary-foreground: var(--sac-primary-foreground);
+  --color-secondary: var(--sac-secondary);
+  --color-secondary-foreground: var(--sac-secondary-foreground);
+  --color-muted: var(--sac-muted);
+  --color-muted-foreground: var(--sac-muted-foreground);
+  --color-accent: var(--sac-accent);
+  --color-accent-foreground: var(--sac-accent-foreground);
+  --color-destructive: var(--sac-destructive);
+  --color-warning: var(--sac-warning);
+  --color-border: var(--sac-border);
+  --color-input: var(--sac-input);
+  --color-ring: var(--sac-ring);
+  --color-seam: var(--sac-seam);
+  --color-safe: var(--sac-safe);
+  --color-stage: var(--sac-stage);
+  --radius-sm: calc(var(--sac-radius) - 4px);
+  --radius-md: calc(var(--sac-radius) - 2px);
+  --radius-lg: var(--sac-radius);
+  --radius-xl: calc(var(--sac-radius) + 4px);
 }
 
 @layer base {
-  @scope ([data-ssac-ui]) to ([data-ssac-artwork]) {
+  @scope ([data-sac-ui]) to ([data-sac-artwork]) {
     :scope,
     *,
     ::before,
@@ -76,7 +76,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      border: 0 solid var(--ssac-border);
+      border: 0 solid var(--sac-border);
     }
 
     :scope {
@@ -119,7 +119,7 @@ body {
   margin: 0;
 }
 
-.ssac-row {
+.sac-row {
   position: relative;
   display: flex;
   overflow: clip;
@@ -131,36 +131,36 @@ body {
   text-align: start;
 }
 
-.ssac-panorama {
+.sac-panorama {
   position: absolute;
   inset: 0;
   container-type: size;
   overflow: clip;
 }
 
-.ssac-layer {
+.sac-layer {
   position: absolute;
   inset: 0;
   display: flex;
 }
 
-.ssac-content {
+.sac-content {
   position: relative;
   display: flex;
 }
 
-.ssac-cell {
+.sac-cell {
   position: relative;
   flex: none;
   container-type: size;
   isolation: isolate;
 }
 
-.ssac-layer > .ssac-cell {
+.sac-layer > .sac-cell {
   overflow: clip;
 }
 
-.ssac-error {
+.sac-error {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -177,12 +177,12 @@ body {
   overflow-wrap: anywhere;
 }
 
-.ssac-render,
-.ssac-render body {
+.sac-render,
+.sac-render body {
   overflow: hidden;
 }
 
-.ssac-stage {
+.sac-stage {
   position: absolute;
   left: 0;
   top: 0;

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type InlineConfig, type UserConfig, type ViteDevServer, createServer, mergeConfig } from 'vite'
 
-import { type PluginState, ssacPlugin } from './plugin'
+import { type PluginState, sacPlugin } from './plugin'
 import { type Project, loadProject, writeEnvTypes } from './project'
 
 export interface ServerOptions {
@@ -36,12 +36,12 @@ export async function startServer(root: string, options: ServerOptions = {}): Pr
     root: state.project.root,
     appType: 'custom',
     clearScreen: false,
-    plugins: [react(), ssacPlugin(state)],
+    plugins: [react(), sacPlugin(state)],
     resolve: { dedupe: ['react', 'react-dom'] },
     optimizeDeps: {
       entries: ['**/*.{tsx,jsx}'],
       include: ['react', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'react-dom', 'react-dom/client'],
-      exclude: ['ssac'],
+      exclude: ['screenshots-as-code'],
     },
     server: {
       port: options.port ?? 5180,

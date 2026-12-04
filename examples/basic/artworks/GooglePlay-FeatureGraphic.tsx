@@ -1,4 +1,4 @@
-import type { ArtworkProps } from 'ssac'
+import type { ArtworkProps } from 'screenshots-as-code'
 
 export default function FeatureGraphic({ messages }: ArtworkProps) {
   return (

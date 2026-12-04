@@ -1,4 +1,4 @@
-/** What the exporter calls on a rendered artwork's page, at `globalThis.__ssac`. */
+/** What the exporter calls on a rendered artwork's page, at `globalThis.__sac`. */
 export interface RenderApi {
   /** Resolves once every component, image and font is ready, with the problems found. */
   ready: () => Promise<string[]>
@@ -7,4 +7,4 @@ export interface RenderApi {
 }
 
 /** The module the plugin generates from the manifest, and the studio imports. */
-export const PROJECT_MODULE = 'virtual:ssac/project'
+export const PROJECT_MODULE = 'virtual:sac/project'

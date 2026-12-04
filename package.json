@@ -1,5 +1,5 @@
 {
-  "name": "ssac",
+  "name": "screenshots-as-code",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm --filter ssac build",
-    "dev": "pnpm --filter ssac --filter ssac-studio --parallel dev",
+    "build": "pnpm --filter screenshots-as-code build",
+    "dev": "pnpm --filter screenshots-as-code --filter sac-studio --parallel dev",
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",

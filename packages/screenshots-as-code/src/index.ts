@@ -1,4 +1,4 @@
-import type { Config as CoreConfig } from 'ssac-core'
+import type { Config as CoreConfig } from 'sac-core'
 import type { UserConfig } from 'vite'
 
 export interface Config extends CoreConfig {
@@ -10,7 +10,7 @@ export function defineConfig(config: Config): Config {
   return config
 }
 
-export { defaultPath, directionOf, orientationOf, pointsOf, slotNames, storeLocaleOf } from 'ssac-core'
+export { defaultPath, directionOf, orientationOf, pointsOf, slotNames, storeLocaleOf } from 'sac-core'
 export type {
   ArtworkFormat,
   FormatDevice,
@@ -24,6 +24,6 @@ export type {
   SlotName,
   Store,
   StoreLocales,
-} from 'ssac-core'
-export { useArtwork } from 'ssac-studio'
-export type { ArtworkProps, Locale, Messages, Register } from 'ssac-studio'
+} from 'sac-core'
+export { useArtwork } from 'sac-studio'
+export type { ArtworkProps, Locale, Messages, Register } from 'sac-studio'

@@ -7,15 +7,15 @@ import { router } from './router'
 import styles from './styles.css?inline'
 
 const style = document.createElement('style')
-style.dataset.ssac = ''
+style.dataset.sac = ''
 style.textContent = styles
 document.head.prepend(style)
 
-createRoot(document.getElementById('ssac')!).render(
+createRoot(document.getElementById('screenshots-as-code')!).render(
   <TooltipProvider>
     <RouterProvider router={router} />
   </TooltipProvider>,
 )
 
 // The dev server's entry module fires this after every hot update, since the built studio has no `import.meta.hot`.
-;(globalThis as { __ssacUpdates?: EventTarget }).__ssacUpdates = updates
+;(globalThis as { __sacUpdates?: EventTarget }).__sacUpdates = updates

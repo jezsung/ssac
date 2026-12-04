@@ -4,16 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "studio": "ssac studio",
-    "export": "ssac export",
-    "export:fastlane": "ssac export --fastlane",
-    "list": "ssac list",
+    "studio": "sac studio",
+    "export": "sac export",
+    "export:fastlane": "sac export --fastlane",
+    "list": "sac list",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ssac": "workspace:*"
+    "screenshots-as-code": "workspace:*"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

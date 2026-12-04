@@ -1,4 +1,4 @@
-// Copies the template project that `ssac init` replicates into `dist`, depending on this version of ssac.
+// Copies the template project that `sac init` replicates into `dist`, depending on this version of screenshots-as-code.
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 

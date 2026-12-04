@@ -8,7 +8,7 @@ import { initProject } from '../src/init'
 let parent: string
 
 beforeEach(() => {
-  parent = mkdtempSync(path.join(tmpdir(), 'ssac-init-'))
+  parent = mkdtempSync(path.join(tmpdir(), 'sac-init-'))
 })
 
 afterEach(() => {
@@ -19,7 +19,7 @@ test('copies the template into a new folder and names the package after it', () 
   const root = initProject(path.join(parent, 'My App'))
   for (const file of [
     '.gitignore',
-    'ssac.config.ts',
+    'sac.config.ts',
     'tsconfig.json',
     'artworks/AppStore-iPhone69/01-welcome.tsx',
     'captures/en-US/AppStore-iPhone69/welcome.png',

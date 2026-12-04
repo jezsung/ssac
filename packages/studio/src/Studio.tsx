@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { ExternalLinkIcon, ImagesIcon, RulerIcon, TriangleAlertIcon, ZoomInIcon, ZoomOutIcon } from 'lucide-react'
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
-import { type ManifestArtwork, pointsOf } from 'ssac-core'
-import { manifest } from 'virtual:ssac/project'
+import { type ManifestArtwork, pointsOf } from 'sac-core'
+import { manifest } from 'virtual:sac/project'
 
 import { Artwork } from './Artwork'
 import { Alert, AlertTitle } from './components/ui/alert'
@@ -142,7 +142,7 @@ function Toolbar({
           <SelectTrigger size="sm" aria-label="Locale">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent data-ssac-ui="">
+          <SelectContent data-sac-ui="">
             <SelectGroup>
               {manifest.locales.map((locale) => (
                 <SelectItem key={locale} value={locale}>
@@ -161,7 +161,7 @@ function Toolbar({
           <SelectTrigger size="sm" aria-label="Folder">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent data-ssac-ui="">
+          <SelectContent data-sac-ui="">
             <SelectGroup>
               <SelectItem value={ALL_GROUPS}>All folders</SelectItem>
               {groups.map((group) => (
@@ -184,7 +184,7 @@ function Toolbar({
             <ZoomOutIcon />
           </Button>
         </TooltipTrigger>
-        <TooltipContent data-ssac-ui="">Zoom out</TooltipContent>
+        <TooltipContent data-sac-ui="">Zoom out</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -197,7 +197,7 @@ function Toolbar({
             <ZoomInIcon />
           </Button>
         </TooltipTrigger>
-        <TooltipContent data-ssac-ui="">Zoom in</TooltipContent>
+        <TooltipContent data-sac-ui="">Zoom in</TooltipContent>
       </Tooltip>
       <Button variant="outline" size="sm" onClick={() => update({ height: undefined })}>
         Fit
@@ -212,7 +212,7 @@ function Toolbar({
         Guides
       </Toggle>
       <p className="ss:ml-auto ss:text-muted-foreground">
-        {images} {images === 1 ? 'image' : 'images'} · <code>ssac export</code> writes them to their export paths
+        {images} {images === 1 ? 'image' : 'images'} · <code>sac export</code> writes them to their export paths
       </p>
     </header>
   )
@@ -236,7 +236,7 @@ export function Studio(): ReactNode {
 
   return (
     <div
-      data-ssac-ui=""
+      data-sac-ui=""
       className="ss:fixed ss:inset-0 ss:flex ss:flex-col ss:bg-background ss:text-sm ss:text-foreground"
     >
       <Toolbar search={search} height={height} images={images} update={update} />

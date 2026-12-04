@@ -1,6 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useRef } from 'react'
-import type { RenderApi } from 'ssac-core'
-import { manifest } from 'virtual:ssac/project'
+import type { RenderApi } from 'sac-core'
+import { manifest } from 'virtual:sac/project'
 
 import { Artwork, slotsOf } from './Artwork'
 
@@ -10,7 +10,7 @@ const frames = (count: number) =>
     step(count)
   })
 
-/** One artwork with nothing around it, driven by the exporter through `globalThis.__ssac`. */
+/** One artwork with nothing around it, driven by the exporter through `globalThis.__sac`. */
 export function Render({ id }: { id: string }): ReactNode {
   const artwork = manifest.artworks.find((candidate) => candidate.id === id)
   const stage = useRef<HTMLDivElement>(null)
@@ -32,7 +32,7 @@ export function Render({ id }: { id: string }): ReactNode {
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.add('ssac-render')
+    document.documentElement.classList.add('sac-render')
     const state = slots.current
     const api: RenderApi = {
       async ready(): Promise<string[]> {
@@ -60,7 +60,7 @@ export function Render({ id }: { id: string }): ReactNode {
       },
       async show(index: number): Promise<void> {
         const element = stage.current
-        const cell = element?.querySelectorAll<HTMLElement>('.ssac-content > .ssac-cell')[index]
+        const cell = element?.querySelectorAll<HTMLElement>('.sac-content > .sac-cell')[index]
         if (!element || !cell) {
           throw new Error(`There is no image ${index}.`)
         }
@@ -70,14 +70,14 @@ export function Render({ id }: { id: string }): ReactNode {
         await frames(2)
       },
     }
-    ;(globalThis as unknown as { __ssac: RenderApi }).__ssac = api
+    ;(globalThis as unknown as { __sac: RenderApi }).__sac = api
   }, [artwork, id])
 
   if (!artwork) {
-    return <div className="ssac-error">There is no artwork "{id}".</div>
+    return <div className="sac-error">There is no artwork "{id}".</div>
   }
   return (
-    <div ref={stage} className="ssac-stage">
+    <div ref={stage} className="sac-stage">
       <Artwork artwork={artwork} onSlot={onSlot} />
     </div>
   )

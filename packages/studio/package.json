@@ -1,8 +1,8 @@
 {
-  "name": "ssac-studio",
+  "name": "sac-studio",
   "version": "0.0.0",
   "private": true,
-  "description": "The ssac studio, which runs in the browser. Bundled into ssac.",
+  "description": "The SaC studio, which runs in the browser. Bundled into screenshots-as-code.",
   "type": "module",
   "sideEffects": [
     "./src/main.tsx"
@@ -22,7 +22,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.86.0",
     "radix-ui": "^1.8.1",
-    "ssac-core": "workspace:*",
+    "sac-core": "workspace:*",
     "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {

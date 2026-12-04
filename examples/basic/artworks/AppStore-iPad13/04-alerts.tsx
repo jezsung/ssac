@@ -1,5 +1,5 @@
-import { DeviceFrame, iPadPro13M5 } from 'ssac/devices'
-import type { ArtworkProps } from 'ssac'
+import { DeviceFrame, iPadPro13M5 } from 'screenshots-as-code/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
 
 import { AlertScreen } from '../../components/AlertScreen'
 import { Caption } from '../../components/Caption'

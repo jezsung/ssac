@@ -1,4 +1,4 @@
 dist
 out
 pnpm-lock.yaml
-ssac-env.d.ts
+sac-env.d.ts

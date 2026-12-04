@@ -1,8 +1,8 @@
 {
-  "name": "ssac-core",
+  "name": "sac-core",
   "version": "0.0.0",
   "private": true,
-  "description": "Slots, config, manifest and export paths for ssac: no DOM, no React. Bundled into ssac.",
+  "description": "Slots, config, manifest and export paths for SaC: no DOM, no React. Bundled into screenshots-as-code.",
   "type": "module",
   "sideEffects": false,
   "exports": {

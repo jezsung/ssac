@@ -1,5 +1,5 @@
-import type { ArtworkProps } from 'ssac'
-import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
+import { DeviceFrame, iPhone18ProMax } from 'screenshots-as-code/devices'
 
 export default function Welcome({ messages, capture }: ArtworkProps) {
   return (

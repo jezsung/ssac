@@ -8,7 +8,7 @@ import {
   useEffect,
   useMemo,
 } from 'react'
-import { capturesBase, manifest, modules } from 'virtual:ssac/project'
+import { capturesBase, manifest, modules } from 'virtual:sac/project'
 
 import {
   type ManifestArtwork,
@@ -17,7 +17,7 @@ import {
   orientationOf,
   pointsOf,
   resolveCapture,
-} from 'ssac-core'
+} from 'sac-core'
 
 import { type ArtworkProps, ArtworkContext, type Locale, type Messages } from './context'
 
@@ -84,7 +84,7 @@ class Boundary extends Component<
   render() {
     if (this.state.error !== undefined) {
       return (
-        <div className="ssac-error">
+        <div className="sac-error">
           {this.props.file}
           {'\n\n'}
           {this.state.error}
@@ -186,26 +186,26 @@ export function Artwork({ artwork, onSlot }: { artwork: ManifestArtwork; onSlot?
   }
 
   const cell = (index: number, content: ReactNode) => (
-    <div key={index} className="ssac-cell" style={points} data-ssac-cell={cells[index]!.name} {...attributes}>
+    <div key={index} className="sac-cell" style={points} data-sac-cell={cells[index]!.name} {...attributes}>
       {content}
     </div>
   )
 
   return (
     <div
-      className="ssac-row"
-      data-ssac-artwork=""
+      className="sac-row"
+      data-sac-artwork=""
       lang={artwork.locale}
       dir={artwork.direction}
       style={{ width: points.width * cells.length, height: points.height }}
     >
       {artwork.panorama && (
-        <div className="ssac-panorama" {...attributes}>
+        <div className="sac-panorama" {...attributes}>
           <Slot slot="panorama" file={artwork.panorama} props={props.panorama} onSlot={onSlot} />
         </div>
       )}
       {artwork.background && (
-        <div className="ssac-layer">
+        <div className="sac-layer">
           {cells.map((_, index) =>
             cell(
               index,
@@ -219,7 +219,7 @@ export function Artwork({ artwork, onSlot }: { artwork: ManifestArtwork; onSlot?
           )}
         </div>
       )}
-      <div className="ssac-content">
+      <div className="sac-content">
         {cells.map((item, index) =>
           cell(index, <Slot slot={`cell-${index}`} file={item.file} props={props.cells[index]!} onSlot={onSlot} />),
         )}

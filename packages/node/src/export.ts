@@ -3,7 +3,7 @@ import path from 'node:path'
 import { type Browser, chromium } from 'playwright'
 import sharp from 'sharp'
 
-import { type Manifest, type ManifestArtwork, type RenderApi, pointsOf } from 'ssac-core'
+import { type Manifest, type ManifestArtwork, type RenderApi, pointsOf } from 'sac-core'
 import { startServer } from './server'
 
 export interface ExportFilter {
@@ -80,8 +80,8 @@ export async function exportArtworks(root: string, options: ExportOptions = {}):
           const pageErrors: string[] = []
           page.on('pageerror', (error) => pageErrors.push(error.message))
           await page.goto(`${studio.url}render?id=${encodeURIComponent(artwork.id)}`, { waitUntil: 'networkidle' })
-          await page.waitForFunction(() => '__ssac' in globalThis, undefined, { timeout: 30_000 })
-          const problems = await page.evaluate(() => (globalThis as unknown as { __ssac: RenderApi }).__ssac.ready())
+          await page.waitForFunction(() => '__sac' in globalThis, undefined, { timeout: 30_000 })
+          const problems = await page.evaluate(() => (globalThis as unknown as { __sac: RenderApi }).__sac.ready())
           const found = [...new Set([...problems, ...pageErrors])]
           if (found.length > 0) {
             errors.push(...found.map((problem) => `${artwork.id}: ${problem}`))
@@ -92,7 +92,7 @@ export async function exportArtworks(root: string, options: ExportOptions = {}):
               continue
             }
             await page.evaluate(
-              (cellIndex) => (globalThis as unknown as { __ssac: RenderApi }).__ssac.show(cellIndex),
+              (cellIndex) => (globalThis as unknown as { __sac: RenderApi }).__sac.show(cellIndex),
               index,
             )
             const screenshot = await page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide' })

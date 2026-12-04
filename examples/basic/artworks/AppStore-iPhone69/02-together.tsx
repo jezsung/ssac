@@ -1,5 +1,5 @@
-import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
-import type { ArtworkProps } from 'ssac'
+import { DeviceFrame, iPhone18ProMax } from 'screenshots-as-code/devices'
+import type { ArtworkProps } from 'screenshots-as-code'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'

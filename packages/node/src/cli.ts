@@ -6,7 +6,7 @@ import { initProject } from './init'
 import { loadProject, writeEnvTypes } from './project'
 import { startServer } from './server'
 
-const cli = cac('ssac')
+const cli = cac('screenshots-as-code')
 
 const list = (value: unknown): string[] | undefined => {
   if (value === undefined) {
@@ -40,13 +40,13 @@ async function run(action: () => Promise<void>) {
   try {
     await action()
   } catch (error) {
-    console.error(`\nssac: ${error instanceof Error ? error.message : String(error)}`)
+    console.error(`\nsac: ${error instanceof Error ? error.message : String(error)}`)
     process.exit(1)
   }
 }
 
 cli
-  .command('[root]', 'Open the studio. Also: ssac studio [root]')
+  .command('[root]', 'Open the studio. Also: sac studio [root]')
   .alias('studio')
   .option('--port <port>', 'Port to listen on', { default: 5180 })
   .option('--host [host]', 'Expose the studio on the network')
@@ -55,7 +55,7 @@ cli
     run(async () => {
       const { url, project } = await startServer(root ?? '.', options)
       const count = project.manifest.artworks.reduce((sum, artwork) => sum + artwork.cells.length, 0)
-      console.log(`\n  ssac  ${url}\n  ${count} images in ${project.manifest.locales.length} locales\n`)
+      console.log(`\n  SaC  ${url}\n  ${count} images in ${project.manifest.locales.length} locales\n`)
       warn(project.manifest.warnings)
     }),
   )

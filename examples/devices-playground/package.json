@@ -11,7 +11,7 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ssac": "workspace:*"
+    "screenshots-as-code": "workspace:*"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",

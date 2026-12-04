@@ -4,5 +4,6 @@ out/
 *.log
 *.tsbuildinfo
 .DS_Store
-# Copied from the root README by prepack.
+# Copied from the root by prepack.
 packages/ssac/README.md
+packages/ssac/LICENSE

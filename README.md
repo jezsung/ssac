@@ -387,3 +387,7 @@ pnpm typecheck
 ```
 
 The examples import `ssac`'s built `dist/`, so run `pnpm build` or `pnpm dev` after changing a package.
+
+## License
+
+[MIT](LICENSE)

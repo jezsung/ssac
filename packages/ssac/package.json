@@ -29,7 +29,7 @@
     "build": "tsdown && node scripts/copy-template.js && pnpm --filter ssac-studio build",
     "dev": "tsdown --watch",
     "typecheck": "tsc -p tsconfig.json",
-    "prepack": "cp ../../README.md README.md"
+    "prepack": "cp ../../README.md ../../LICENSE ."
   },
   "dependencies": {
     "@vitejs/plugin-react": "^6.3.1",
@@ -49,5 +49,6 @@
     "ssac-devices": "workspace:*",
     "ssac-node": "workspace:*",
     "ssac-studio": "workspace:*"
-  }
+  },
+  "license": "MIT"
 }

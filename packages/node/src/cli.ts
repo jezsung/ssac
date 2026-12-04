@@ -2,6 +2,7 @@ import { cac } from 'cac'
 import path from 'node:path'
 
 import { exportArtworks, selectArtworks } from './export'
+import { initProject } from './init'
 import { loadProject, writeEnvTypes } from './project'
 import { startServer } from './server'
 
@@ -98,6 +99,20 @@ withFilters(cli.command('list [root]', 'Print every image and where it is export
       console.log()
       warn(project.manifest.warnings)
     }),
+)
+
+cli.command('init <folder>', 'Create a project in a new folder, from the template').action((folder: string) =>
+  run(async () => {
+    const root = initProject(folder)
+    const manager = /^(pnpm|yarn|bun)\b/.exec(process.env.npm_config_user_agent ?? '')?.[1] ?? 'npm'
+    const steps = [
+      `cd ${JSON.stringify(path.relative(process.cwd(), root) || '.')}`,
+      `${manager} install`,
+      'npx playwright install chromium   # once, for exports',
+      `${manager} run studio`,
+    ]
+    console.log(`\n  Created ${root}\n\n  Next:\n${steps.map((step) => `    ${step}`).join('\n')}\n`)
+  }),
 )
 
 cli.help()

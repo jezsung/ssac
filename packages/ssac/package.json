@@ -26,7 +26,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsdown && pnpm --filter ssac-studio build",
+    "build": "tsdown && node scripts/copy-template.js && pnpm --filter ssac-studio build",
     "dev": "tsdown --watch",
     "typecheck": "tsc -p tsconfig.json",
     "prepack": "cp ../../README.md README.md"

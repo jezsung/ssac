@@ -1,0 +1,26 @@
+import { defineArtwork } from 'ssac'
+import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
+
+export default defineArtwork(function Welcome({ capture }) {
+  return (
+    <>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, #dcecff, #fff0d9)' }} />
+      <h1
+        style={{
+          position: 'absolute',
+          inset: '10cqw 8cqw auto',
+          margin: 0,
+          font: '700 10cqw/1.1 system-ui, sans-serif',
+          letterSpacing: '-0.02em',
+        }}
+      >
+        Your headline goes here
+      </h1>
+      <DeviceFrame
+        device={iPhone18ProMax}
+        src={capture()}
+        style={{ position: 'absolute', left: '11cqw', top: '44cqh', width: '78cqw' }}
+      />
+    </>
+  )
+})

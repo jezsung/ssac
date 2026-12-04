@@ -9,30 +9,38 @@ PNGs at the exact store sizes.
 ## Get started
 
 ```sh
-pnpm add -D ssac react react-dom
+npx ssac init my-app   # copy the template project into a new folder
+cd my-app
+npm install
 npx playwright install chromium   # once, for exports
+
+npm run studio   # preview, at http://localhost:5180
+npm run export   # write out/en-US/AppStore-iPhone69/01-welcome.png
 ```
+
+To add ssac to an existing project instead, run `npm install -D ssac react react-dom`, and add `ssac.config.ts` and
+an `artworks/` folder as below.
 
 ```ts
 // ssac.config.ts
 import { defineConfig } from 'ssac'
 
 export default defineConfig({
-  locales: ['en-US', 'ko'],
+  locales: ['en-US'],
 })
 ```
 
+A screenshot is a component:
+
 ```tsx
-// artworks/AppStore-iPhone69/01-today.tsx
+// artworks/AppStore-iPhone69/01-welcome.tsx
 import { defineArtwork } from 'ssac'
 import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
 
-const headlines = { 'en-US': 'Your day at a glance', ko: '오늘을 한눈에' }
-
-export default defineArtwork(function Today({ locale, capture }) {
+export default defineArtwork(function Welcome({ capture }) {
   return (
     <>
-      <h1 style={{ position: 'absolute', inset: '9cqw 7cqw auto', fontSize: '9cqw' }}>{headlines[locale]}</h1>
+      <h1 style={{ position: 'absolute', inset: '10cqw 8cqw auto', fontSize: '10cqw' }}>Your headline goes here</h1>
       <DeviceFrame
         device={iPhone18ProMax}
         src={capture()}
@@ -43,13 +51,7 @@ export default defineArtwork(function Today({ locale, capture }) {
 })
 ```
 
-Add the app's screen captures as `captures/en-US/AppStore-iPhone69/today.png` and
-`captures/ko/AppStore-iPhone69/today.png`, then:
-
-```sh
-npx ssac studio   # preview, at http://localhost:5180
-npx ssac export   # write out/en-US/AppStore-iPhone69/01-today.png, and ko's
-```
+`capture()` is the app's screen capture for that image and locale: `captures/en-US/AppStore-iPhone69/welcome.png`.
 
 ## Project layout
 
@@ -84,6 +86,7 @@ components/                        everything else is yours
 | `ssac studio [root]` | Opens the studio. `ssac` alone does the same.                |
 | `ssac export [root]` | Renders every image in headless Chromium and writes its PNG. |
 | `ssac list [root]`   | Prints every image and where it would be exported.           |
+| `ssac init <folder>` | Creates a project in a new folder, from the template.        |
 
 `root` is the folder with `ssac.config.ts`: the current folder by default.
 
@@ -347,7 +350,7 @@ the screen's `matrix3d` transform.
 ## From Node
 
 ```ts
-import { exportArtworks, loadProject, startServer } from 'ssac/node'
+import { exportArtworks, initProject, loadProject, startServer } from 'ssac/node'
 
 const { written, errors, warnings } = await exportArtworks('.', { locale: ['ko'], fastlane: true })
 ```
@@ -376,6 +379,7 @@ pnpm exec playwright install chromium-headless-shell   # once, for exports
 pnpm --filter example-basic studio                     # the studio, on the example
 pnpm --filter example-basic export                     # PNGs into examples/basic/out
 pnpm --filter example-devices-playground dev           # try the device frames
+pnpm --filter ssac-template studio                     # the project that `ssac init` copies, in template/
 
 pnpm dev          # rebuild ssac on change
 pnpm test

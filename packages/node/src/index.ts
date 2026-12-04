@@ -1,5 +1,6 @@
 export { exportArtworks, selectArtworks } from './export'
 export type { ExportFilter, ExportOptions, ExportResult } from './export'
+export { initProject } from './init'
 export { ssacPlugin } from './plugin'
 export { loadProject } from './project'
 export type { LoadOptions, Project } from './project'

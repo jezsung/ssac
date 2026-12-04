@@ -10,10 +10,10 @@
     "fastlane",
     "react"
   ],
-  "homepage": "https://github.com/jezsung/ssac#readme",
+  "homepage": "https://github.com/jezsung/screenshots-as-code#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jezsung/ssac.git",
+    "url": "git+https://github.com/jezsung/screenshots-as-code.git",
     "directory": "packages/screenshots-as-code"
   },
   "type": "module",

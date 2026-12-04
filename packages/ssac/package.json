@@ -1,8 +1,25 @@
 {
   "name": "ssac",
   "version": "0.1.0",
-  "description": "Store screenshots as code: App Store and Google Play artwork as React components, exported at exact store sizes.",
+  "description": "Store Screenshots as Code: App Store and Google Play artwork as React components, exported at exact store sizes.",
+  "keywords": [
+    "app-store",
+    "google-play",
+    "screenshots",
+    "store-screenshots",
+    "fastlane",
+    "react"
+  ],
+  "homepage": "https://github.com/jezsung/ssac#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jezsung/ssac.git",
+    "directory": "packages/ssac"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "bin": {
     "ssac": "./dist/cli.mjs"
   },

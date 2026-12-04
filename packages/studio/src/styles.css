@@ -1,0 +1,189 @@
+/*
+ * The studio shares the page with the artwork it renders, and the export screenshots that page. So:
+ * - Tailwind's utilities are prefixed (`ss:`), and its base reset is left out.
+ * - The studio's own reset and theme apply only inside `[data-ssac-ui]`, and stop at `[data-ssac-artwork]`.
+ * - Theme variables are namespaced (`--ssac-*`), so they can't clash with the artwork's.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(ss);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(ss);
+@import 'tw-animate-css';
+@source './';
+
+@custom-variant dark (&:where([data-ssac-ui], [data-ssac-ui] *));
+
+:root {
+  --ssac-background: oklch(0.205 0 0);
+  --ssac-foreground: oklch(0.985 0 0);
+  --ssac-card: oklch(0.235 0 0);
+  --ssac-card-foreground: oklch(0.985 0 0);
+  --ssac-popover: oklch(0.235 0 0);
+  --ssac-popover-foreground: oklch(0.985 0 0);
+  --ssac-primary: oklch(0.623 0.188 259.8);
+  --ssac-primary-foreground: oklch(0.985 0 0);
+  --ssac-secondary: oklch(0.269 0 0);
+  --ssac-secondary-foreground: oklch(0.985 0 0);
+  --ssac-muted: oklch(0.269 0 0);
+  --ssac-muted-foreground: oklch(0.708 0 0);
+  --ssac-accent: oklch(0.3 0 0);
+  --ssac-accent-foreground: oklch(0.985 0 0);
+  --ssac-destructive: oklch(0.704 0.191 22.216);
+  --ssac-warning: oklch(0.852 0.124 86.2);
+  --ssac-border: oklch(1 0 0 / 10%);
+  --ssac-input: oklch(1 0 0 / 15%);
+  --ssac-ring: oklch(0.556 0 0);
+  --ssac-seam: oklch(0.654 0.226 10.4);
+  --ssac-safe: oklch(0.77 0.17 152.8);
+  --ssac-stage: oklch(0.255 0 0);
+  --ssac-radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--ssac-background);
+  --color-foreground: var(--ssac-foreground);
+  --color-card: var(--ssac-card);
+  --color-card-foreground: var(--ssac-card-foreground);
+  --color-popover: var(--ssac-popover);
+  --color-popover-foreground: var(--ssac-popover-foreground);
+  --color-primary: var(--ssac-primary);
+  --color-primary-foreground: var(--ssac-primary-foreground);
+  --color-secondary: var(--ssac-secondary);
+  --color-secondary-foreground: var(--ssac-secondary-foreground);
+  --color-muted: var(--ssac-muted);
+  --color-muted-foreground: var(--ssac-muted-foreground);
+  --color-accent: var(--ssac-accent);
+  --color-accent-foreground: var(--ssac-accent-foreground);
+  --color-destructive: var(--ssac-destructive);
+  --color-warning: var(--ssac-warning);
+  --color-border: var(--ssac-border);
+  --color-input: var(--ssac-input);
+  --color-ring: var(--ssac-ring);
+  --color-seam: var(--ssac-seam);
+  --color-safe: var(--ssac-safe);
+  --color-stage: var(--ssac-stage);
+  --radius-sm: calc(var(--ssac-radius) - 4px);
+  --radius-md: calc(var(--ssac-radius) - 2px);
+  --radius-lg: var(--ssac-radius);
+  --radius-xl: calc(var(--ssac-radius) + 4px);
+}
+
+@layer base {
+  @scope ([data-ssac-ui]) to ([data-ssac-artwork]) {
+    :scope,
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid var(--ssac-border);
+    }
+
+    :scope {
+      font-family: var(--ss-font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    code {
+      font-family: var(--ss-font-mono);
+    }
+  }
+}
+
+/* How artwork is laid out. The export screenshots this, so it stays plain CSS, outside the layers. */
+html,
+body {
+  margin: 0;
+}
+
+.ssac-row {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  background: #fff;
+  color: #000;
+  font:
+    17px/1.2 system-ui,
+    sans-serif;
+  text-align: start;
+}
+
+.ssac-panorama {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+
+.ssac-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.ssac-content {
+  position: relative;
+  display: flex;
+}
+
+.ssac-cell {
+  position: relative;
+  flex: none;
+  container-type: size;
+  isolation: isolate;
+}
+
+.ssac-layer > .ssac-cell {
+  overflow: clip;
+}
+
+.ssac-error {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow: hidden;
+  background: #3b0d14;
+  color: #ffd7dc;
+  font:
+    14px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ssac-render,
+.ssac-render body {
+  overflow: hidden;
+}
+
+.ssac-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+}

@@ -1,0 +1,44 @@
+.caption {
+  position: absolute;
+  inset: 9cqw 7cqw auto;
+  text-align: center;
+  color: #10243f;
+}
+
+.caption .eyebrow {
+  font-size: 3.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2f7de1;
+}
+
+.caption h1 {
+  margin: 2.5cqw 0 0;
+  font-size: 9.6cqw;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.caption p {
+  margin: 3cqw 0 0;
+  font-size: 4.3cqw;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #48607f;
+  text-wrap: balance;
+}
+
+:lang(ko) .caption h1 {
+  word-break: keep-all;
+  letter-spacing: -0.03em;
+}
+
+[data-device='tablet'] .caption h1 {
+  font-size: 7cqw;
+}
+
+[data-device='tablet'] .caption p {
+  font-size: 3.2cqw;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ssac-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Slots, config, manifest and export paths for ssac: no DOM, no React. Bundled into ssac.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

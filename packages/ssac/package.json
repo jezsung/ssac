@@ -1,0 +1,53 @@
+{
+  "name": "ssac",
+  "version": "0.1.0",
+  "description": "Store screenshots as code: App Store and Google Play artwork as React components, exported at exact store sizes.",
+  "type": "module",
+  "bin": {
+    "ssac": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./devices": {
+      "types": "./dist/devices.d.ts",
+      "default": "./dist/devices.js"
+    },
+    "./studio": "./dist/studio.js",
+    "./node": {
+      "types": "./dist/node.d.mts",
+      "default": "./dist/node.mjs"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown && pnpm --filter ssac-studio build",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "cp ../../README.md README.md"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "cac": "^7.1.1",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ssac-core": "workspace:*",
+    "ssac-devices": "workspace:*",
+    "ssac-node": "workspace:*",
+    "ssac-studio": "workspace:*"
+  }
+}

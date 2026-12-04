@@ -4,12 +4,11 @@ import { defineArtwork } from 'ssac'
 import { AlertScreen } from '../../components/AlertScreen'
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
-import { messages } from '../../messages'
 
-export default defineArtwork(function Alerts({ locale }) {
+export default defineArtwork(function Alerts({ messages }) {
   return (
     <>
-      <Caption {...messages[locale].alerts} />
+      <Caption {...messages.screenshots.alerts} />
       <DeviceFrame
         device={pixel10Pro}
         pose={{ yaw: -14, pitch: 4, roll: 4 }}

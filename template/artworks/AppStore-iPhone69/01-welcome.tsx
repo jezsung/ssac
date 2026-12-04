@@ -1,7 +1,7 @@
 import { defineArtwork } from 'ssac'
 import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
 
-export default defineArtwork(function Welcome({ capture }) {
+export default defineArtwork(function Welcome({ messages, capture }) {
   return (
     <>
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, #dcecff, #fff0d9)' }} />
@@ -14,7 +14,7 @@ export default defineArtwork(function Welcome({ capture }) {
           letterSpacing: '-0.02em',
         }}
       >
-        Your headline goes here
+        {messages.screenshots.welcome.title}
       </h1>
       <DeviceFrame
         device={iPhone18ProMax}

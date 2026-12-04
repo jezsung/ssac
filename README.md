@@ -40,7 +40,7 @@ import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
 export default defineArtwork(function Welcome({ capture }) {
   return (
     <>
-      <h1 style={{ position: 'absolute', inset: '10cqw 8cqw auto', fontSize: '10cqw' }}>Your headline goes here</h1>
+      <h1 style={{ position: 'absolute', inset: '10cqw 8cqw auto', fontSize: '10cqw' }}>Your title goes here</h1>
       <DeviceFrame
         device={iPhone18ProMax}
         src={capture()}
@@ -57,7 +57,7 @@ export default defineArtwork(function Welcome({ capture }) {
 
 ```
 ssac.config.ts
-ssac-env.d.ts                      generated: types `locale`. Commit it.
+ssac-env.d.ts                      generated: types `locale` and `messages`. Commit it.
 artworks/                          only slots and aliases
   _panorama.tsx                    optional backdrop across each screenshot row
   AppStore-iPhone69/               a screenshot slot: one screenshot per file
@@ -70,6 +70,9 @@ artworks/                          only slots and aliases
 captures/                          mirrors artworks/, below each locale
   en-US/AppStore-iPhone69/today.png
   ko/AppStore-iPhone69/today.png
+messages/                          optional: one file of text per locale
+  en-US.json
+  ko.json
 components/                        everything else is yours
 ```
 
@@ -120,12 +123,13 @@ anonymous one reloads the studio on each edit instead of hot reloading.
 | `group`, `name`  | The folder or file in `artworks/`, and the image's name.           |
 | `index`, `count` | The position in the row, and the row's length.                     |
 | `direction`      | `ltr` or `rtl`.                                                    |
+| `messages`       | The locale's [messages](#messages), typed as the first locale's.   |
 | `capture(name?)` | The URL of a [capture](#captures). With no name, the image's own.  |
 
 Components further down read the same props with `useArtwork()`.
 
-`locale` is typed by `ssac-env.d.ts`, which every command regenerates beside the config. Include it in your
-`tsconfig.json`.
+`locale` and `messages` are typed by `ssac-env.d.ts`, which every command regenerates beside the config. Include it
+in your `tsconfig.json`.
 
 ### Layout
 
@@ -166,6 +170,35 @@ artworks/GooglePlay-FeatureGraphic.tsx    capture()           captures/ko/Google
 - There is no fallback: every locale needs its own captures, and a missing one fails the export.
 - Capture names have no number, so reordering screenshots doesn't touch them.
 - ssac warns about a capture in an unknown locale or folder, and one that some locales have and others lack.
+
+### Messages
+
+Put each locale's text in `messages/<locale>.json`, as strings nested in objects:
+
+```json
+{
+  "screenshots": {
+    "today": { "title": "Know the tide before you go", "subtitle": "High and low water at a glance" }
+  },
+  "featureGraphic": { "tagline": "Tides, made simple" }
+}
+```
+
+```tsx
+export default defineArtwork(function Today({ messages }) {
+  return <h1>{messages.screenshots.today.title}</h1>
+})
+```
+
+The keys are yours: ssac doesn't read any of them.
+
+- `messages` holds the image's locale's file, typed from the first locale's, so keys autocomplete and a typo is a
+  type error.
+- There is no fallback: reading a message the locale doesn't have fails the export for that image.
+- ssac warns about a locale with no file, a message the first locale has and another lacks, and one that only
+  another locale has.
+- Values are plain strings: there are no plurals or placeholders.
+- The folder is optional. Without it, `messages` is empty, and any i18n library works in its place.
 
 ### Backgrounds
 

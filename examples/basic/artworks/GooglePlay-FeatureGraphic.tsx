@@ -1,8 +1,6 @@
 import { defineArtwork } from 'ssac'
 
-import { messages } from '../messages'
-
-export default defineArtwork(function FeatureGraphic({ locale }) {
+export default defineArtwork(function FeatureGraphic({ messages }) {
   return (
     <div
       style={{
@@ -17,7 +15,7 @@ export default defineArtwork(function FeatureGraphic({ locale }) {
       }}
     >
       <div style={{ font: '800 18cqh/1 system-ui', letterSpacing: '-0.02em' }}>Tidepool</div>
-      <div style={{ font: '500 8cqh/1.2 system-ui', opacity: 0.85 }}>{messages[locale].tagline}</div>
+      <div style={{ font: '500 8cqh/1.2 system-ui', opacity: 0.85 }}>{messages.featureGraphic.tagline}</div>
     </div>
   )
 })

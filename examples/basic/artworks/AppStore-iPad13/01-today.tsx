@@ -3,12 +3,11 @@ import { defineArtwork } from 'ssac'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
-import { messages } from '../../messages'
 
-export default defineArtwork(function Today({ locale, capture }) {
+export default defineArtwork(function Today({ messages, capture }) {
   return (
     <>
-      <Caption {...messages[locale].today} />
+      <Caption {...messages.screenshots.today} />
       <DeviceFrame
         device={iPadPro13M5}
         src={capture()}

@@ -1,0 +1,22 @@
+{
+  "screenshots": {
+    "today": {
+      "overline": "오늘",
+      "title": "나가기 전에 물때 확인",
+      "subtitle": "만조와 간조를 한눈에 보여 줘요"
+    },
+    "forecast": {
+      "overline": "예보",
+      "title": "일주일을 미리 계획해요",
+      "subtitle": "7일간의 물때, 바람, 너울"
+    },
+    "alerts": {
+      "overline": "알림",
+      "title": "간조를 놓치지 마세요",
+      "subtitle": "물이 바뀌기 한 시간 전에 알려 줘요"
+    }
+  },
+  "featureGraphic": {
+    "tagline": "물때를 쉽게"
+  }
+}

@@ -3,12 +3,11 @@ import { defineArtwork } from 'ssac'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
-import { messages } from '../../messages'
 
-export default defineArtwork(function Forecast({ locale, capture }) {
+export default defineArtwork(function Forecast({ messages, capture }) {
   return (
     <>
-      <Caption {...messages[locale].forecast} />
+      <Caption {...messages.screenshots.forecast} />
       <DeviceFrame
         device={galaxyTabS12Ultra}
         pose={tiltedRight}

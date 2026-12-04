@@ -4,5 +4,27 @@ import 'ssac'
 declare module 'ssac' {
   interface Register {
     locale: "en-US" | "ko"
+    messages: {
+      "screenshots": {
+        "today": {
+          "overline": string
+          "title": string
+          "subtitle": string
+        }
+        "forecast": {
+          "overline": string
+          "title": string
+          "subtitle": string
+        }
+        "alerts": {
+          "overline": string
+          "title": string
+          "subtitle": string
+        }
+      }
+      "featureGraphic": {
+        "tagline": string
+      }
+    }
   }
 }

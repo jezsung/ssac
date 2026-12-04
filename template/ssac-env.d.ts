@@ -4,5 +4,12 @@ import 'ssac'
 declare module 'ssac' {
   interface Register {
     locale: "en-US"
+    messages: {
+      "screenshots": {
+        "welcome": {
+          "title": string
+        }
+      }
+    }
   }
 }

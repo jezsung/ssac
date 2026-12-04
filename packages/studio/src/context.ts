@@ -1,12 +1,14 @@
 import { type ComponentType, type Context, type ReactNode, createContext, useContext } from 'react'
 
-import type { ArtworkFormat } from 'ssac-core'
+import type { ArtworkFormat, Messages as AnyMessages } from 'ssac-core'
 
-/** Augmented by the generated `ssac-env.d.ts` with the config's locales. */
+/** Augmented by the generated `ssac-env.d.ts` with the config's locales and the first locale's messages. */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface Register {}
 
 export type Locale = Register extends { locale: infer L extends string } ? L : string
+
+export type Messages = Register extends { messages: infer M } ? M : AnyMessages
 
 /** What every artwork component receives. */
 export interface ArtworkProps {
@@ -21,6 +23,11 @@ export interface ArtworkProps {
   /** The number of images in the row. 1 for an asset. */
   count: number
   direction: 'ltr' | 'rtl'
+  /**
+   * The locale's messages, from `messages/<locale>.json`, typed as the first locale's. Reading one that the locale
+   * doesn't have throws.
+   */
+  messages: Messages
   /**
    * The URL of a capture, from the folder that mirrors this image's: `captures/<locale>/<folder>/`. With no name,
    * the image's own capture, named like its file without the number: `01-today.tsx` takes `today.png`. Throws when

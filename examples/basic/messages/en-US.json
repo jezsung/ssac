@@ -1,0 +1,22 @@
+{
+  "screenshots": {
+    "today": {
+      "overline": "TODAY",
+      "title": "Know the tide before you go",
+      "subtitle": "High and low water at a glance"
+    },
+    "forecast": {
+      "overline": "FORECAST",
+      "title": "Plan the whole week",
+      "subtitle": "Seven days of tides, wind and swell"
+    },
+    "alerts": {
+      "overline": "ALERTS",
+      "title": "Never miss low tide",
+      "subtitle": "A nudge an hour before the water turns"
+    }
+  },
+  "featureGraphic": {
+    "tagline": "Tides, made simple"
+  }
+}

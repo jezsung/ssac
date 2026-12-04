@@ -1,9 +1,9 @@
-export function Caption({ eyebrow, headline, subhead }: { eyebrow: string; headline: string; subhead: string }) {
+export function Caption({ overline, title, subtitle }: { overline: string; title: string; subtitle: string }) {
   return (
     <div className="caption">
-      <div className="eyebrow">{eyebrow}</div>
-      <h1>{headline}</h1>
-      <p>{subhead}</p>
+      <div className="overline">{overline}</div>
+      <h1>{title}</h1>
+      <p>{subtitle}</p>
     </div>
   )
 }

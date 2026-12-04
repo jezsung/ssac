@@ -2,6 +2,7 @@ import { checkCaptures } from './captures'
 import { ARTWORKS_DIR, type Config } from './config'
 import { type ArtworkFormat, type SlotId, isNamed, isSlotId, resolveSlot, slotNames } from './format'
 import { directionOf, storeLocaleOf } from './locale'
+import { type Messages, checkMessages } from './messages'
 import { exportPath } from './paths'
 
 export interface ManifestCell {
@@ -34,6 +35,8 @@ export interface Manifest {
   styles: string[]
   /** Every file below `captures/`, relative to it. */
   captures: string[]
+  /** Each locale's `messages/<locale>.json`. Empty when the project has none. */
+  messages: Record<string, Messages>
   artworks: ManifestArtwork[]
   /** Folders and files that look like artwork but aren't named after a slot or an alias. */
   warnings: string[]
@@ -229,6 +232,7 @@ export function buildManifest(
   captures: string[] = [],
   warnings: string[] = [],
   options: { fastlane?: boolean } = {},
+  messages: Record<string, Messages> = {},
 ): Manifest {
   if (!config.locales?.length) {
     throw new Error('The config needs at least one locale in "locales".')
@@ -306,7 +310,12 @@ export function buildManifest(
     locales: config.locales,
     styles: config.styles ?? [],
     captures,
+    messages,
     artworks,
-    warnings: [...warnings, ...checkCaptures(config.locales, groups, captures)],
+    warnings: [
+      ...warnings,
+      ...checkCaptures(config.locales, groups, captures),
+      ...checkMessages(config.locales, messages),
+    ],
   }
 }

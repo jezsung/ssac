@@ -2,7 +2,7 @@ import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
 import { ARTWORKS_DIR, PROJECT_MODULE } from 'ssac-core'
-import { CAPTURES_DIR, type LoadOptions, type Project, loadProject, writeEnvTypes } from './project'
+import { CAPTURES_DIR, MESSAGES_DIR, type LoadOptions, type Project, loadProject, writeEnvTypes } from './project'
 
 const PROJECT_ID = PROJECT_MODULE
 const ENTRY_ID = 'virtual:ssac/entry'
@@ -101,9 +101,10 @@ export function ssacPlugin(state: PluginState): Plugin {
         return !relative.startsWith('..') && !relative.split(path.sep).includes('node_modules')
       }
       const isCapture = (file: string) => path.relative(root, file).split(path.sep)[0] === CAPTURES_DIR
+      const isMessages = (file: string) => path.relative(root, file).split(path.sep)[0] === MESSAGES_DIR
 
       const onStructure = (file: string) => {
-        if (inRoot(file) && (isCapture(file) || structural.test(file.split(path.sep).join('/')))) {
+        if (inRoot(file) && (isCapture(file) || isMessages(file) || structural.test(file.split(path.sep).join('/')))) {
           void reload(server)
         }
       }

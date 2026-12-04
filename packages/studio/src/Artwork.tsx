@@ -10,9 +10,16 @@ import {
 } from 'react'
 import { capturesBase, manifest, modules } from 'virtual:ssac/project'
 
-import { type ManifestArtwork, captureFolder, orientationOf, pointsOf, resolveCapture } from 'ssac-core'
+import {
+  type ManifestArtwork,
+  captureFolder,
+  localizeMessages,
+  orientationOf,
+  pointsOf,
+  resolveCapture,
+} from 'ssac-core'
 
-import { type ArtworkProps, ArtworkContext, type Locale } from './context'
+import { type ArtworkProps, ArtworkContext, type Locale, type Messages } from './context'
 
 /** Reports how a slot ended: mounted, or failed with a message. */
 export type SlotListener = (slot: string, error?: string) => void
@@ -154,6 +161,11 @@ export function Artwork({ artwork, onSlot }: { artwork: ManifestArtwork; onSlot?
       group: artwork.group,
       count: cells.length,
       direction: artwork.direction,
+      messages: localizeMessages(
+        manifest.messages[manifest.locales[0]!] ?? {},
+        manifest.messages[artwork.locale],
+        artwork.locale,
+      ) as Messages,
     }
     return {
       cells: cells.map((cell, index): ArtworkProps => ({

@@ -1,6 +1,4 @@
-import { defineArtwork } from 'ssac'
-
-export default defineArtwork(function Panorama() {
+export default function Panorama() {
   return (
     <div
       style={{
@@ -19,4 +17,4 @@ export default defineArtwork(function Panorama() {
       </svg>
     </div>
   )
-})
+}

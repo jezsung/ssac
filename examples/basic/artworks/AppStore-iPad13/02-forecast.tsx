@@ -1,10 +1,10 @@
 import { DeviceFrame, iPadPro13M5, tiltedRight } from 'ssac/devices'
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
 
-export default defineArtwork(function Forecast({ messages, capture }) {
+export default function Forecast({ messages, capture }: ArtworkProps) {
   return (
     <>
       <Caption {...messages.screenshots.forecast} />
@@ -18,4 +18,4 @@ export default defineArtwork(function Forecast({ messages, capture }) {
       />
     </>
   )
-})
+}

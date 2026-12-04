@@ -1,6 +1,6 @@
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 
-export default defineArtwork(function FeatureGraphic({ messages }) {
+export default function FeatureGraphic({ messages }: ArtworkProps) {
   return (
     <div
       style={{
@@ -18,4 +18,4 @@ export default defineArtwork(function FeatureGraphic({ messages }) {
       <div style={{ font: '500 8cqh/1.2 system-ui', opacity: 0.85 }}>{messages.featureGraphic.tagline}</div>
     </div>
   )
-})
+}

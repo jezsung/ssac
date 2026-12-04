@@ -1,11 +1,11 @@
 import { DeviceFrame, pixel10Pro } from 'ssac/devices'
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 
 import { AlertScreen } from '../../components/AlertScreen'
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
 
-export default defineArtwork(function Alerts({ messages }) {
+export default function Alerts({ messages }: ArtworkProps) {
   return (
     <>
       <Caption {...messages.screenshots.alerts} />
@@ -20,4 +20,4 @@ export default defineArtwork(function Alerts({ messages }) {
       </DeviceFrame>
     </>
   )
-})
+}

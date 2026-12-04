@@ -1,4 +1,4 @@
-import { type ComponentType, type Context, type ReactNode, createContext, useContext } from 'react'
+import { type Context, createContext, useContext } from 'react'
 
 import type { ArtworkFormat, Messages as AnyMessages } from 'ssac-core'
 
@@ -10,7 +10,13 @@ export type Locale = Register extends { locale: infer L extends string } ? L : s
 
 export type Messages = Register extends { messages: infer M } ? M : AnyMessages
 
-/** What every artwork component receives. */
+/**
+ * What every artwork component receives: an image's default export, `_background.tsx` and `_panorama.tsx`.
+ *
+ *     export default function Today({ messages, capture }: ArtworkProps) {
+ *       return <DeviceFrame src={capture()} />
+ *     }
+ */
 export interface ArtworkProps {
   locale: Locale
   format: ArtworkFormat
@@ -41,19 +47,6 @@ const key = Symbol.for('ssac/artwork')
 const store = globalThis as { [key]?: Context<ArtworkProps | null> }
 
 export const ArtworkContext: Context<ArtworkProps | null> = (store[key] ??= createContext<ArtworkProps | null>(null))
-
-/**
- * Types an image's component, or a group's background, without importing its props:
- *
- *     export default defineArtwork(function Today({ locale, capture }) {
- *       return <DeviceFrame src={capture('today')} />
- *     })
- *
- * Name the function. An anonymous one still renders, but each edit reloads the studio instead of hot reloading.
- */
-export function defineArtwork(component: (props: ArtworkProps) => ReactNode): ComponentType<ArtworkProps> {
-  return component
-}
 
 /** The props of the artwork a component is rendered in, for components nested below the file's own. */
 export function useArtwork(): ArtworkProps {

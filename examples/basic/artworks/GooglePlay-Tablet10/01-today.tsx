@@ -1,10 +1,10 @@
 import { DeviceFrame, galaxyTabS12Ultra } from 'ssac/devices'
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 
 import { Caption } from '../../components/Caption'
 import { shadow } from '../../components/shadow'
 
-export default defineArtwork(function Today({ messages, capture }) {
+export default function Today({ messages, capture }: ArtworkProps) {
   return (
     <>
       <Caption {...messages.screenshots.today} />
@@ -17,4 +17,4 @@ export default defineArtwork(function Today({ messages, capture }) {
       />
     </>
   )
-})
+}

@@ -1,7 +1,7 @@
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
 
-export default defineArtwork(function Welcome({ messages, capture }) {
+export default function Welcome({ messages, capture }: ArtworkProps) {
   return (
     <>
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, #dcecff, #fff0d9)' }} />
@@ -23,4 +23,4 @@ export default defineArtwork(function Welcome({ messages, capture }) {
       />
     </>
   )
-})
+}

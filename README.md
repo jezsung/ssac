@@ -34,10 +34,10 @@ A screenshot is a component:
 
 ```tsx
 // artworks/AppStore-iPhone69/01-welcome.tsx
-import { defineArtwork } from 'ssac'
+import type { ArtworkProps } from 'ssac'
 import { DeviceFrame, iPhone18ProMax } from 'ssac/devices'
 
-export default defineArtwork(function Welcome({ capture }) {
+export default function Welcome({ capture }: ArtworkProps) {
   return (
     <>
       <h1 style={{ position: 'absolute', inset: '10cqw 8cqw auto', fontSize: '10cqw' }}>Your title goes here</h1>
@@ -48,7 +48,7 @@ export default defineArtwork(function Welcome({ capture }) {
       />
     </>
   )
-})
+}
 ```
 
 `capture()` is the app's screen capture for that image and locale: `captures/en-US/AppStore-iPhone69/welcome.png`.
@@ -113,8 +113,8 @@ between screenshots and the area the App Store never crops. Edits hot reload, an
 
 ## Writing artwork
 
-Every file default-exports its component through `defineArtwork`, which types the props. Name the function: an
-anonymous one reloads the studio on each edit instead of hot reloading.
+Every file default-exports a React component, which takes `ArtworkProps`. Name the function: an anonymous one
+reloads the studio on each edit instead of hot reloading.
 
 | Prop             | Value                                                              |
 | ---------------- | ------------------------------------------------------------------ |
@@ -185,9 +185,9 @@ Put each locale's text in `messages/<locale>.json`, as strings nested in objects
 ```
 
 ```tsx
-export default defineArtwork(function Today({ messages }) {
+export default function Today({ messages }: ArtworkProps) {
   return <h1>{messages.screenshots.today.title}</h1>
-})
+}
 ```
 
 The keys are yours: ssac doesn't read any of them.
@@ -212,11 +212,9 @@ screenshot rows have a panorama. Single and named images use only their own fold
 
 ```tsx
 // artworks/_panorama.tsx
-import { defineArtwork } from 'ssac'
-
-export default defineArtwork(function Panorama() {
+export default function Panorama() {
   return <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, #dcecff, #fff0d9)' }} />
-})
+}
 ```
 
 In a panorama, `100cqw` is the whole row, so one screenshot is `calc(100cqw / count)` wide. Its `name` is `panorama`
@@ -393,13 +391,13 @@ const { written, errors, warnings } = await exportArtworks('.', { locale: ['ko']
 
 ## Contributing
 
-| Package                            | What it is                                                                                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ssac`](packages/ssac)            | The published package. Its entry points re-export the private packages below, bundled.                                                                        |
-| [`ssac-core`](packages/core)       | Private. Slots, config, manifest, export paths and captures. No DOM, no Node, no React.                                                                       |
-| [`ssac-studio`](packages/studio)   | Private. The studio and `defineArtwork`, in the browser: React, TanStack Router, Tailwind (prefixed `ss:`) and shadcn/ui, built with Vite into `ssac/studio`. |
-| [`ssac-node`](packages/node)       | Private. The CLI, dev server, exporter and project loader, in Node. Published as `ssac/node` and the `ssac` command.                                          |
-| [`ssac-devices`](packages/devices) | Private. The device frames, published as `ssac/devices`.                                                                                                      |
+| Package                            | What it is                                                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ssac`](packages/ssac)            | The published package. Its entry points re-export the private packages below, bundled.                                                                     |
+| [`ssac-core`](packages/core)       | Private. Slots, config, manifest, export paths and captures. No DOM, no Node, no React.                                                                    |
+| [`ssac-studio`](packages/studio)   | Private. The studio and `useArtwork`, in the browser: React, TanStack Router, Tailwind (prefixed `ss:`) and shadcn/ui, built with Vite into `ssac/studio`. |
+| [`ssac-node`](packages/node)       | Private. The CLI, dev server, exporter and project loader, in Node. Published as `ssac/node` and the `ssac` command.                                       |
+| [`ssac-devices`](packages/devices) | Private. The device frames, published as `ssac/devices`.                                                                                                   |
 
 Each private package has its own tsconfig, so `core` can't use browser or Node APIs, `studio` can't use Node's, and
 `node` can't use the browser's.

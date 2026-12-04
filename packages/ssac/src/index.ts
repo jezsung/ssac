@@ -25,5 +25,5 @@ export type {
   Store,
   StoreLocales,
 } from 'ssac-core'
-export { defineArtwork, useArtwork } from 'ssac-studio'
+export { useArtwork } from 'ssac-studio'
 export type { ArtworkProps, Locale, Messages, Register } from 'ssac-studio'
